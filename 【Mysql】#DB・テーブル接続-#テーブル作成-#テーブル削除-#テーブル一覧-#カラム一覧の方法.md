@@ -1,10 +1,10 @@
-# DB・テーブル接続(Docker⇒PGから)
+### DB・テーブル接続(Docker⇒PG)
 ```MySQL
 -- DB・テーブル接続(Docker⇒PGから)
 docker compose exec app mysql -h db -u book_log -D book_log -p;
 ```
 
-# テーブル作成・削除
+### テーブル作成・削除
 ```MySQL
 -- テーブル作成  
 create table company (
@@ -19,13 +19,13 @@ create table company (
 drop table company;
 ```
 
-# テーブル一覧
+### テーブル一覧
 ```MySQL
 -- テーブル一覧
 SHOW TABLES;
 ```
 
-#カラム一覧
+### カラム一覧
 ```MySQL
 -- 列一覧
 SHOW COLUMNS FROM company;
