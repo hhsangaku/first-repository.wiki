@@ -16,7 +16,7 @@ create table company (
 ) DEFAULT CHARACTER SET=utf8mb4;
 
 -- テーブル削除
-drop table company;
+drop table if exists company;
 ```
 
 ### テーブル一覧
