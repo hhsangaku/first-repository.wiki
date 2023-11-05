@@ -1,0 +1,1 @@
+[Pages](https://github.com/hhsangaku/first-repository/wiki#:~:text=Pages-)
