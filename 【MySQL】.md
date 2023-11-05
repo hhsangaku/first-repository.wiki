@@ -4,7 +4,7 @@
 docker compose exec app mysql -h db -u book_log -D book_log -p;
 ```
 
-### テーブル作成・削除
+### テーブル作成
 ```MySQL
 -- テーブル作成  
 create table company (
@@ -14,6 +14,26 @@ create table company (
   founder VARCHAR(255),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARACTER SET=utf8mb4;
+
+### レコード挿入 - insert文の書き方
+
+```MySQL
+--insert
+ insert into tb_book_log (
+  title
+  ,author
+  ,reading_status
+  ,assessment
+  ,remark
+ )
+ values (
+  "我が輩は猫である"
+  ,"夏目漱石"
+  ,"読んでる"
+  ,5
+  ,"名前はまだ無いらしい..."
+ );
+```
 
 -- テーブル削除
 drop table if exists company;
