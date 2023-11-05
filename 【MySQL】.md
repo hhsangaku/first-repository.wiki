@@ -34,7 +34,8 @@ create table company (
   ,"名前はまだ無いらしい..."
  );
 ```
-
+### ・テーブル削除
+```MySQL
 -- ・テーブル削除
 drop table if exists company;
 ```
