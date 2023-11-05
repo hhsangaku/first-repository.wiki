@@ -1,10 +1,10 @@
-### DB・テーブル接続(Docker⇒PG)
+### ・DB・テーブル接続(Docker⇒PG)
 ```MySQL
 -- DB・テーブル接続(Docker⇒PGから)
 docker compose exec app mysql -h db -u book_log -D book_log -p;
 ```
 
-### テーブル作成
+### ・テーブル作成
 ```MySQL
 -- テーブル作成  
 create table company (
@@ -16,7 +16,7 @@ create table company (
 ) DEFAULT CHARACTER SET=utf8mb4;
 ```
 
-### レコード挿入 - insert文の書き方
+### ・レコード挿入 - insert文の書き方
 ```MySQL
 --insert
  insert into tb_book_log (
@@ -35,17 +35,17 @@ create table company (
  );
 ```
 
--- テーブル削除
+-- ・テーブル削除
 drop table if exists company;
 ```
 
-### テーブル一覧
+### ・テーブル一覧
 ```MySQL
 -- テーブル一覧
 SHOW TABLES;
 ```
 
-### カラム一覧
+### ・カラム一覧
 ```MySQL
 -- 列一覧
 SHOW COLUMNS FROM company;
