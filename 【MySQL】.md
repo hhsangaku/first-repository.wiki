@@ -53,7 +53,7 @@ SHOW COLUMNS FROM company;
 ```
 
 ### ・dockerコンテナからファイルでsqlを実行する方法(Ubuntu上で実施)
-```Docker
+```docker file
 -- 1.サービス名の確認(docker-compose.ymlに記載のサービス名)
 docker compose ps --services
 
