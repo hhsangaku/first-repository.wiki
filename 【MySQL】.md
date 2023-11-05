@@ -51,3 +51,18 @@ SHOW TABLES;
 -- 列一覧
 SHOW COLUMNS FROM company;
 ```
+
+### ・dockerコンテナからファイルでsqlを実行する方法(Ubuntu上で実施)
+```Docker
+-- 1.サービス名の確認(docker-compose.ymlに記載のサービス名)
+docker compose ps --services
+
+-- 2.appコンテナの中に移動（ログイン）
+docker compose exec [サービス名] /bin/bash
+
+-- 3.MySQL接続&sql実行
+mysql -h db -u book_log -D book_log -p < text_file[自分の居る場所を起点にファイルを指定する]
+
+-- 4.bin/bash移動後にMysqlに接続する方法
+mysql -h db -u book_log -D book_log -p
+``` 
