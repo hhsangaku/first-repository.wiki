@@ -14,9 +14,9 @@ create table company (
   founder VARCHAR(255),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARACTER SET=utf8mb4;
+```
 
 ### レコード挿入 - insert文の書き方
-
 ```MySQL
 --insert
  insert into tb_book_log (
