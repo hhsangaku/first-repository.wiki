@@ -17,6 +17,21 @@ echo 'データベースとの接続を切断しました' . PHP_EOL;
 
 ```
 
+### ・mysqli_*関数まとめ
+```PHP
+//mysqli_query:DB上でクエリを実行する --->成功したらmysqli_result オブジェクトを返す(※mysqli_resultには大量のデータを返されるため、使用後はメモリ解放が必要)
+$link = mysqli_connect('db', 'book_log', 'pass', 'book_log');
+$mysqli_result = mysqli_query($link, string $query);
+
+//mysqli_fetch_assoc($results)：クエリ実行結果の行を、連想配列で取得する（大体決まった書き方）
+while ($row = mysqli_fetch_assoc($results)) {
+    echo $row[headerName];
+}
+
+//メモリ解放 ---> mysqli_free_resultは大量のデータを保持する場合がある為、使用後はメモリ解放を行う
+mysqli_free_result($mysqli_result);
+```
+
 ### ・配列の中に特定の文字を含むかどうかを判定する方法
 [[https://www.php.net/manual/ja/function.in-array.php](https://www.php.net/manual/ja/function.in-array.php)]
 ```PHP
