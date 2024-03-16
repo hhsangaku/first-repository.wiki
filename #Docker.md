@@ -4,20 +4,37 @@
 
 2.ベースイメージの作成時[dokcer image build の時]に実行したいコマンドを、コンテナの中に入って実行してテストを行う  
  ⇒問題なければDockerfileに追記する
+```dockerfile
+# イメージ作成時に実行するコマンドの記述方法
+# RUNコマンドを使用する度にimageファイルにレイヤーが作成されるため、なるべく"\"と"&&"を使ってコマンドをつなげて記載する
+RUN apt update \
+    && apt install apache2
+```
 
 3.コンテナ実行時[docker container run の時]に実行したいコマンドを、コンテナの中に入って実行してテストを行う  
  ⇒問題なければDockerfileに追記する
-
-**※注意点**  
- Dockerfileは、docker image build -t [名前空間/イメージ名:タグ .(カレントディレクトリ内のDockerfile)]でイメージを作成する場合、DockerFileだとファイルが見つからない（大文字小文字を区別する）
-
+```dockerfile
+# コンテナ起動時に実行するコマンドの記述方法[exec記法...json形式]
+CMD ["cmd1", "cmd2", "cmd3"]
+```
 ***
 
 ### ・Dockerコマンド（イメージ。コンテナ作成）
-```docker
-# 1. イメージ作成 
+```Linux
+# 1.イメージ作成 
 # 引数は小文字で記載する
+# Dockerfileは、docker image build -t [名前空間/イメージ名:タグ .(カレントディレクトリ内のDockerfile)]でイメージを作成する場合、DockerFileだとファイルが見つからない（大文字小文字を区別する）
 docker image build -t [nameSpace/tagName]:[version] .<Dockerfile Location & FileName>
+
+# 2.コンテナ作成&起動
+
+# -it(プロセスを起動し続ける), -d(バックグラウンド)
+# コンテナ内でbashを使用したいときなどに、-itオプションを使用する
+docker container run -d -it --name deb_apache -p 8080:80 practice/debian_apache
+
+# コンテナ内でbashを使用しなくても良いときは、-itは不要
+docker container run -d --name deb_apache -p 8080:80 practice/debian_apache
+
 ```
 
 ***
