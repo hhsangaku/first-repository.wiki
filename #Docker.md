@@ -13,4 +13,11 @@
 
 ***
 
-### ・Dockerfileの...
+### ・Dockerコマンド（イメージ。コンテナ作成）
+```docker
+# 1. イメージ作成 
+# 引数は小文字で記載する
+docker image build -t [nameSpace/tagName]:[version] .<Dockerfile Location & FileName>
+```
+
+***
