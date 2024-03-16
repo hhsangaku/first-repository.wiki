@@ -29,10 +29,10 @@ docker image build -t [nameSpace/tagName]:[version] .<Dockerfile Location & File
 # 2.コンテナ作成&起動
 
 # -it(プロセスを起動し続ける), -d(バックグラウンド)
-# コンテナ内でbashを使用したいときなどに、-itオプションを使用する
+# コンテナ内でbashを使用したいときなどに、コンテナのプロセスを終了させないように、-itオプションを使用する⇒（RootProcessがシェルのケース）
 docker container run -d -it --name deb_apache -p 8080:80 practice/debian_apache
 
-# コンテナ内でbashを使用しなくても良いときは、-itは不要
+# コンテナ内のプロセスを勝手に終了しないようになっているケース（RootProcessがシェル以外のケース）では、-itは不要
 docker container run -d --name deb_apache -p 8080:80 practice/debian_apache
 
 ```
