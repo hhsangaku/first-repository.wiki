@@ -71,3 +71,19 @@ WORKDIR /var/www/html
 ```
 
 ***
+### ・Dockerコマンド（CMDとENTRYPOINTの違い）
+```docker
+# 1.コマンドの意味
+# CMD：docker container runの時にデフォルトで実行したいコマンド
+# ENTRYPOINT：docker container runの時に必ず実行したいコマンド
+#
+# 2.コマンド上書き時の動作の違い（docker container runの時に引数を渡したときの違い）
+# CMD ⇒ オーバーライド(コマンド自体を上書き)
+# ENTRYPOINT ⇒ オーバーロード（コマンド自体はDockerfileに記載した物が実行されるが、コマンドに渡す引数を上書きする）
+# ENTRYPOINT と CMD が両方書いてある時 ⇒ ENTRYPOINTに記載しているコマンドのオプションとして、CMDの内容を使用する
+#
+# 3. 記載方法は同じ
+# ENTRYPOINT [ "executable" ] / CMD [ "executable" ]
+```
+
+***
