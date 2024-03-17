@@ -38,3 +38,17 @@ docker container run -d --name deb_apache -p 8080:80 practice/debian_apache
 ```
 
 ***
+
+### ・Dockerコマンド（copy）
+```docker
+FROM ubuntu:22.04
+RUN apt update && apt install -y apache2
+
+# コンテナの中にローカル環境で作成したファイルをコピーする
+# コンテナの中で作成していくと、コンテナ削除時にデータが消えてしまうため、ファイル作成はローカルで行う
+# COPY <コピー元(Dockerfile配置先がカレントディレクトリ）> <コピー先(Dockerコンテナの中)>
+COPY index.html /var/www/html/
+
+CMD ["apachectl", "-D", "FOREGROUND"]
+```
+***
