@@ -34,11 +34,9 @@ docker container run -d -it --name deb_apache -p 8080:80 practice/debian_apache
 
 # コンテナ内のプロセスを勝手に終了しないようになっているケース（RootProcessがシェル以外のケース）では、-itは不要
 docker container run -d --name deb_apache -p 8080:80 practice/debian_apache
-
 ```
 
 ***
-
 ### ・Dockerコマンド（copy）
 ```docker
 FROM ubuntu:22.04
@@ -51,4 +49,14 @@ COPY index.html /var/www/html/
 
 CMD ["apachectl", "-D", "FOREGROUND"]
 ```
+
 ***
+### ・Dockerコマンド（env）
+```docker
+# ENV key=value
+# 記述場所；大体上の場所で書くことが多い（使い回す事が多いため）
+# keyは、$key で使用する
+# コンテナ内で値を使い回すこともできる⇒ARGとの違い
+ENV APACHE_CONFDIR=/etc/apache2 # 環境変数の作成
+ENV APACHE_ENVVARS=$APACHE_CONFDIR/envvars # 環境変数の使用
+```
