@@ -63,9 +63,11 @@ ENV APACHE_ENVVARS=$APACHE_CONFDIR/envvars # 環境変数の使用
 
 ***
 ### ・Dockerコマンド（WORKDIR）
-'''docker
+```docker
 # WORKDIR <ディレクトリのパス>
 # WORKDIR /app
 # コマンドを実行する作業ディレクトリを指定する事で、以降のコマンド実行時に作業ディレクトリの指定を省略できる
 WORKDIR /var/www/html
-'''
+```
+
+***
