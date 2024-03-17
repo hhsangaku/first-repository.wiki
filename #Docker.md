@@ -24,7 +24,8 @@ CMD ["cmd1", "cmd2", "cmd3"]
 # 1.イメージ作成 
 # 引数は小文字で記載する
 # Dockerfileは、docker image build -t [名前空間/イメージ名:タグ .(カレントディレクトリ内のDockerfile)]でイメージを作成する場合、DockerFileだとファイルが見つからない（大文字小文字を区別する）
-docker image build -t [nameSpace/tagName]:[version] .<Dockerfile Location & FileName>
+# Dockerfileのパスを指定したい場合は、-f オプションを使用する
+docker image build -t [nameSpace/tagName]:[version] .<ビルドコンテキスト（指定したフォルダ以下のファイルをイメージビルド時に使用する）>
 
 # 2.コンテナ作成&起動
 
@@ -85,5 +86,8 @@ WORKDIR /var/www/html
 # 3. 記載方法は同じ
 # ENTRYPOINT [ "executable" ] / CMD [ "executable" ]
 ```
+
+***
+### ・Dockerfile作成のベストプラクティス
 
 ***
