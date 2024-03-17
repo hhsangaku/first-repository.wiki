@@ -37,7 +37,7 @@ docker container run -d --name deb_apache -p 8080:80 practice/debian_apache
 ```
 
 ***
-### ・Dockerコマンド（copy）
+### ・Dockerコマンド（COPY）
 ```docker
 FROM ubuntu:22.04
 RUN apt update && apt install -y apache2
@@ -51,7 +51,7 @@ CMD ["apachectl", "-D", "FOREGROUND"]
 ```
 
 ***
-### ・Dockerコマンド（env）
+### ・Dockerコマンド（ENV）
 ```docker
 # ENV key=value
 # 記述場所；大体上の場所で書くことが多い（使い回す事が多いため）
@@ -60,3 +60,12 @@ CMD ["apachectl", "-D", "FOREGROUND"]
 ENV APACHE_CONFDIR=/etc/apache2 # 環境変数の作成
 ENV APACHE_ENVVARS=$APACHE_CONFDIR/envvars # 環境変数の使用
 ```
+
+***
+### ・Dockerコマンド（WORKDIR）
+'''docker
+# WORKDIR <ディレクトリのパス>
+# WORKDIR /app
+# コマンドを実行する作業ディレクトリを指定する事で、以降のコマンド実行時に作業ディレクトリの指定を省略できる
+WORKDIR /var/www/html
+'''
