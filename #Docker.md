@@ -121,14 +121,15 @@ docker compose down
 ***
 
 ### ・docker-compose.ymlの書き方
-```docker
-#compose version.
+```docker-compose.yml
+# composer version.
 version: "3"
 
-#service name.
-services: 
+# services name.
+services:
   web:
-    #build context location.
+
+    # build context.
     build: .
     ports:
       - "5000:5000"
