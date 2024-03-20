@@ -117,6 +117,9 @@ docker compose exec [サービス名] [コマンド]
 # コンテナ停止＆コンテナ削除
 docker compose down
 
+# noneイメージ一括削除
+docker rmi $(docker images -f "dangling=true" -q)
+
 ```
 ***
 
@@ -128,14 +131,14 @@ version: "3"
 # services name.
 services:
   web:
-
     # build context.
     build: .
     ports:
       - "5000:5000"
     environment:
       FLASK_ENV: development
-
+   volumes:
+      - .:/code
   # Dockerfileに記述せずに、直接イメージ作成用のコマンドを記述することも可能
   redis:
     image: "redis:alpine"
