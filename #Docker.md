@@ -4,7 +4,7 @@
 
 2.ベースイメージの作成時[dokcer image build の時]に実行したいコマンドを、コンテナの中に入って実行してテストを行う  
  ⇒問題なければDockerfileに追記する
-```dockerfile
+```Dockerfile
 # イメージ作成時に実行するコマンドの記述方法
 # RUNコマンドを使用する度にimageファイルにレイヤーが作成されるため、なるべく"\"と"&&"を使ってコマンドをつなげて記載する
 RUN apt update \
@@ -13,7 +13,7 @@ RUN apt update \
 
 3.コンテナ実行時[docker container run の時]に実行したいコマンドを、コンテナの中に入って実行してテストを行う  
  ⇒問題なければDockerfileに追記する
-```dockerfile
+```Dockerfile
 # コンテナ起動時に実行するコマンドの記述方法[exec記法...json形式]
 CMD ["cmd1", "cmd2", "cmd3"]
 ```
@@ -39,7 +39,7 @@ docker container run -d --name deb_apache -p 8080:80 practice/debian_apache
 
 ***
 ### ・Dockerコマンド（COPY）
-```docker
+```Dockerfile
 FROM ubuntu:22.04
 RUN apt update && apt install -y apache2
 
@@ -53,7 +53,7 @@ CMD ["apachectl", "-D", "FOREGROUND"]
 
 ***
 ### ・Dockerコマンド（ENV）
-```docker
+```Dockerfile
 # ENV key=value
 # 記述場所；大体上の場所で書くことが多い（使い回す事が多いため）
 # keyは、$key で使用する
@@ -64,7 +64,7 @@ ENV APACHE_ENVVARS=$APACHE_CONFDIR/envvars # 環境変数の使用
 
 ***
 ### ・Dockerコマンド（WORKDIR）
-```docker
+```Dockerfile
 # WORKDIR <ディレクトリのパス>
 # WORKDIR /app
 # コマンドを実行する作業ディレクトリを指定する事で、以降のコマンド実行時に作業ディレクトリの指定を省略できる
@@ -73,7 +73,7 @@ WORKDIR /var/www/html
 
 ***
 ### ・Dockerコマンド（CMDとENTRYPOINTの違い）
-```docker
+```Dockerfile
 # 1.コマンドの意味
 # CMD：docker container runの時にデフォルトで実行したいコマンド
 # ENTRYPOINT：docker container runの時に必ず実行したいコマンド
@@ -97,7 +97,7 @@ WORKDIR /var/www/html
 
 ***
 ### ・docker composeコマンド
-```docker
+```Dockerfile
 # イメージ作成＆コンテナ作成＆コンテナ起動
 # 既存のイメージがある場合は、コンテナ作成＆起動のみ
 docker compose up [-d：バックグラウンド] [--build：イメージをビルドし直す]
