@@ -119,3 +119,24 @@ docker compose down
 
 ```
 ***
+
+### ・docker-compose.ymlの書き方
+```docker
+#compose version.
+version: "3"
+
+#service name.
+services: 
+  web:
+    #build context location.
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: development
+
+  # Dockerfileに記述せずに、直接イメージ作成用のコマンドを記述することも可能
+  redis:
+    image: "redis:alpine"
+```
+***
