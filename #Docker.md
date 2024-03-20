@@ -94,3 +94,28 @@ WORKDIR /var/www/html
 3. コンテナ毎に１つのプロセスだけを使用して、再利用性を高める
 4. イメージサイズをできるだけ小さくする（無駄なライブラリをインストールしない。 ※Alpine Linuxなどを安易に使用すれば良いという訳ではない）
 ***
+
+***
+### ・docker composeコマンド
+```docker
+# イメージ作成＆コンテナ作成＆コンテナ起動
+# 既存のイメージがある場合は、コンテナ作成＆起動のみ
+docker compose up [-d：バックグラウンド] [--build：イメージをビルドし直す]
+
+# コンテナ確認
+docker compose ps [-a]
+
+# ログ確認
+docker compose logs [webサービス名]
+
+# コンテナ起動する＆指定したコマンドを１回だけ実行する
+docker compose run [webサービス名] [コマンド]
+
+# 起動中コンテナでコマンドを実行する
+docker compose exec [サービス名] [コマンド]
+
+# コンテナ停止＆コンテナ削除
+docker compose down
+
+```
+***
