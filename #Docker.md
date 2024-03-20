@@ -125,7 +125,7 @@ docker rmi $(docker images -f "dangling=true" -q)
 
 ### ・docker-compose.ymlの書き方
 ```docker-compose.yml
-# composer version.
+# docker-compos.yml ファイルの記述方法【書式】がバージョンに因って変わるため、指定を行う.
 version: "3"
 
 # services name.
@@ -137,7 +137,8 @@ services:
       - "5000:5000"
     environment:
       FLASK_ENV: development
-   volumes:
+    # mount [hostDir]:[DockerContainerDir - WorkDirを指定する事が多い？？]
+    volumes:
       - .:/code
   # Dockerfileに記述せずに、直接イメージ作成用のコマンドを記述することも可能
   redis:
