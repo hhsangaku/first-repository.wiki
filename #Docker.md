@@ -131,7 +131,7 @@ docker compose exec [サービス名] [コマンド]
 docker compose down
 
 # noneイメージ一括削除
-docker rmi $(docker images -f "dangling=true" -q)
+docker image rm $(docker image ls -q)
 
 ```
 ***
