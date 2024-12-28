@@ -1,4 +1,5 @@
-### Gitの初期設定（git bashで実施）
+### Gitの初期設定
+→ git bashで実施
 ```git
 # ユーザを指定（githubとユーザ名は合わせる）
 $ git config --global user.name ****
