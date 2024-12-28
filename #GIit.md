@@ -20,3 +20,9 @@ $ git config --global pull.rebase merges
 # 設定を一覧表示する
 $ git config --list
 ```
+
+# ローカル作業関連
+```git
+# ローカルリポジトリ作成
+git init
+```
